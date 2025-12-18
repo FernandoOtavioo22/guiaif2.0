@@ -1,0 +1,130 @@
+<header>
+  <div class="header-content">
+    <div class="logo-container">
+      <img src="logo-guiaif.png" alt="Logo IF" class="logo-img">
+    </div>
+    <p class="subtitle">Encontre o seu lugar no IF</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 🔹 MENU FIXO -->
+  <div class="menu-grid">
+    <div class="menu-item text-center" routerLink="/recepcao">
+      <i class="bi bi-person-workspace fs-1 text-success"></i>
+      <h2 class="text-success">Recepção</h2>
+    </div>
+
+    <div class="menu-item text-center" routerLink="/biblioteca">
+      <i class="bi bi-book fs-1 text-success"></i>
+      <h2 class="text-success">Biblioteca</h2>
+    </div>
+
+    <div class="menu-item text-center" routerLink="/apoio">
+      <i class="bi bi-key fs-1 text-success"></i>
+      <h2 class="text-success">Apoio</h2>
+    </div>
+
+    <div class="menu-item text-center" routerLink="/anexo">
+      <i class="bi bi-building fs-1 text-success"></i>
+      <h2 class="text-success">Anexo</h2>
+    </div>
+  </div>
+
+</main>
+
+<!-- 🔹 MODAL: STATUS DOS LOCAIS -->
+<div
+  class="modal fade"
+  id="modalLocais"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Status dos Locais do Campus</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 mb-3" *ngFor="let local of locais">
+            <div class="card local-card text-center">
+              <div class="card-body">
+                <h6>{{ local.nome }}</h6>
+
+                <span
+                  class="status"
+                  [ngClass]="{
+                    'status-aberto': local.status === 'aberto',
+                    'status-fechado': local.status === 'fechado',
+                    'status-interditado': local.status === 'interditado'
+                  }"
+                >
+                  {{ local.status | uppercase }}
+                </span>
+                <!--  FAVORITAR LOCAL -->
+                <div class="mt-2">
+                  <button
+                    class="btn btn-link p-0"
+                    (click)="
+                      isFavorito(local.id)
+                        ? desfavoritar(local.id)
+                        : favoritar(local.id)
+                    "
+                    title="Favoritar local"
+                  >
+                    <i
+                      class="bi"
+                      [ngClass]="
+                        isFavorito(local.id)
+                        ? 'bi-star-fill text-warning'
+                        : 'bi-star'
+                      "
+                      style="font-size: 1.3rem;"
+                    ></i>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <p>Sistema de acessibilidade e navegação para o campus Parnamirim</p>
+
+    <div class="accessibility-options">
+
+      <!-- BOTÃO STATUS DOS LOCAIS -->
+      <button
+        class="accessibility-btn"
+        data-bs-toggle="modal"
+        data-bs-target="#modalLocais"
+        title="Ver status dos locais"
+      >
+        <i class="bi bi-geo-alt-fill"></i>
+      </button>
+
+      <!-- BOTÃO TEMA -->
+      <button class="accessibility-btn" (click)="toggleTheme()">
+        <i *ngIf="!isDark" class="bi bi-moon-fill text-dark"></i>
+        <i *ngIf="isDark" class="bi bi-sun-fill text-warning"></i>
+      </button>
+
+    </div>
+
+    <p class="footer-assinatura">
+      GuiaIF &copy; 2025 - Instituto Federal do Rio Grande do Norte
+    </p>
+  </div>
+</footer>

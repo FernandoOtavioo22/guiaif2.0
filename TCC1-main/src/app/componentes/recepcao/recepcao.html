@@ -1,0 +1,223 @@
+<main>
+  <header class="header">
+    <!-- Ícone voltar (para a home) -->
+    <div>
+      <i class="bi bi-person-workspace fs-1 text-success"></i>
+    </div>
+
+    <form [formGroup]="form">
+      <select formControlName="destino">
+        <!-- Placeholder SEM valor -->
+        <option value="">Selecione o destino</option>
+
+        <!-- Opções reais -->
+        <option value="/mapas-recepcao/Auditorio.jpg">Auditório</option>
+        <option value="/mapas-recepcao/Direção.jpg">Direção Geral</option>
+        <option value="/mapas-recepcao/Mapa-Tátil.jpg">Mapa Tátil</option>
+        <option value="/mapas-recepcao/Recepção.jpg">Recepção</option>
+        <option value="/mapas-recepcao/Sala-professores.jpg">Sala dos Professores</option>
+        <option value="/mapas-recepcao/Secretaria.jpg">Secretaria Acadêmica</option>
+        <option value="/mapas-recepcao/Banheiro-f.jpg">WC Feminino</option>
+        <option value="/mapas-recepcao/Banheiro-m.jpg">WC Masculino</option>
+        <option value="/mapas-recepcao/Banheiro-pcd-f.jpg">WC PCD Feminino</option>
+        <option value="/mapas-recepcao/Banheiro-pcd-m.jpg">WC PCD Masculino</option>
+      </select>
+    </form>
+
+    <a href="#" class="icon-btn">
+      <i class="bi bi-house-door fs-1 text-success"></i>
+    </a>
+  </header>
+
+  <section class="mapa">
+    <img *ngIf="imagemSelecionada" [src]="imagemSelecionada" alt="Mapa do setor">
+  </section>
+
+  <div class="Contador" *ngIf="instrucoes.length > 0">
+    <!-- Botão play -->
+    <button (click)="narrarProximoPasso()" style="background: none; border: none; cursor: pointer;">
+      <svg xmlns="http://www.w3.org/2000/svg" 
+            width="40" height="40" 
+            class="bi bi-play-fill" 
+            viewBox="0 0 16 16">
+            <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"
+          fill="green"/>
+      </svg>
+    </button>
+
+    <button class="Reiniciar" (click)="reiniciarRota()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" class="bi bi-arrow-counterclockwise text-success" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/>
+  <path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"/>
+</svg>
+
+</button>
+<!-- Botão Favoritar Rota -->
+  <button
+    (click)="favoritarRota()"
+    style="background: none; border: none; cursor: pointer;"
+    title="Favoritar rota"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="23"
+      height="23"
+      viewBox="0 0 16 16"
+      style="transform: translateY(0.3px);"
+    >
+      <path
+        d="M2.866 14.85c-.078.444.36.791.746.593l4.39-2.256 4.389 2.256c.386.198.824-.149.746-.592l-.83-4.73 3.523-3.356c.33-.314.158-.888-.283-.95l-4.898-.696-2.149-4.327c-.197-.398-.73-.398-.927 0L5.427 5.46.529 6.156c-.441.062-.613.636-.282.95l3.522 3.356-.83 4.73z"
+        fill="green"
+      />
+    </svg>
+  </button>
+  <div
+    *ngIf="mostrarNotificacaoFavorito"
+    class="toast-favorito"
+  >
+    <i class="bi bi-check-circle-fill me-2"></i>
+    Rota adicionada aos favoritos
+  </div>
+
+<div class="progress-bar">
+  <div class="progress" [style.width.%]="(passoAtual / instrucoes.length) * 100"></div>
+</div>
+  </div>
+
+<!-- Botão de ajuda flutuante -->
+<button class="ajuda-botao bi bi-info fs-1 text-light" (click)="mostrarAjuda = !mostrarAjuda"></button>
+
+<!-- Janela de ajuda -->
+<div *ngIf="mostrarAjuda" class="ajuda-caixa">
+  <h3 class="bi bi-lightbulb text-warning"> Como usar o mapa</h3>
+  <p>• No ícone 🏠(Home), você volta para a página inicial.</p>
+  <p>• No ícone "Selecione o destino", você pode escolher o local do anexo para onde deseja ir.</p>
+  <p>• Após selecionar o destino, o mapa será exibido com o ícone ▶ (Play), onde uma voz irá narrar o trajeto passo a passo.</p>
+  <p>• O ícone 🔄 (Reiniciar) serve para reiniciar a rota e começar novamente.</p>
+</div>
+<div
+  class="modal fade"
+  id="modalHistorico"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-clock-history me-2"></i>
+          Histórico de rotas acessadas
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <ul *ngIf="historico.length > 0; else vazio">
+          <li *ngFor="let item of historico">
+            {{ item.destinoTexto }}
+          </li>
+        </ul>
+
+        <ng-template #vazio>
+          <p class="text-muted text-center">
+            Nenhuma rota registrada ainda.
+          </p>
+        </ng-template>
+        <div class="text-end mt-3">
+          <button
+            class="btn btn-outline-danger btn-sm"
+            (click)="limparHistorico()"
+          >
+            <i class="bi bi-trash me-1"></i>
+            Limpar histórico
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ⭐ MODAL: ROTAS FAVORITAS -->
+<div
+  class="modal fade"
+  id="modalFavoritos"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-star-fill me-2"></i>
+          Rotas favoritas
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <ul *ngIf="favoritos && favoritos.length > 0; else semFav">
+          <li
+            *ngFor="let fav of favoritos"
+            lass="favorito-item"
+            (click)="irParaRotaFavorita({ destino: fav.destinoTexto })"
+          >
+            <i class="bi bi-star-fill text-success me-2"></i>
+            {{ fav.destinoTexto }}
+
+          <button
+            class="btn btn-sm btn-outline-danger"
+            (click)="removerFavorito(fav); $event.stopPropagation()"
+            title="Remover favorito"
+          >
+            <i class="bi bi-trash"></i>
+          </button>
+          </li>
+
+        </ul>
+
+        <ng-template #semFav>
+          <p class="text-muted text-center">
+            Nenhuma rota favorita ainda.
+          </p>
+        </ng-template>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <footer>
+    <div class="accessibility-options">
+
+  <!-- BOTÃO HISTÓRICO -->
+  <button
+    class="accessibility-btn"
+    data-bs-toggle="modal"
+    data-bs-target="#modalHistorico"
+    title="Histórico de rotas"
+  >
+    <i class="bi bi-clock-history"></i>
+  </button>
+
+<!-- BOTÃO FAVORITOS -->
+  <button
+  class="accessibility-btn"
+  data-bs-toggle="modal"
+  data-bs-target="#modalFavoritos"
+  title="Rotas favoritas"
+>
+  <i class="bi bi-star-fill"></i>
+</button>
+
+</div>
+    <div class="footer-content">
+      <p class="footer-assinatura text-white">
+        GuiaIF &copy; 2025 - Instituto Federal do Rio Grande do Norte
+      </p>
+    </div>
+  </footer>
+</main>
