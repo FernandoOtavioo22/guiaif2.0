@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { TemaService } from '../../tema.service';
 import { HistoricoService } from '../../services/historico.service';
 import { FavoritosService } from '../../services/favoritos.services';
+import { ThemeService } from '../../services/theme';
 
 @Component({
   selector: 'app-anexo',
@@ -201,13 +202,13 @@ export class Anexo implements OnInit {
 
   ngOnInit() {
     this.form = this.fb.group({
-      destino: [''] // começa vazio → mostra "Selecione o destino"
+      destino: [''] 
     });
 
-    // imagem inicial (padrão)
+    
     this.imagemSelecionada = '/mapas-anexo/Anexo.jpg';
 
-    //  FALA AUTOMÁTICA AO ABRIR A TELA
+    
     this.falar('Você escolheu o Anexo. na parte superior da tela você seleciona um destino.');
 
     this.carregarHistorico();
@@ -236,12 +237,12 @@ export class Anexo implements OnInit {
     });
   }
 
-  // Agora, o método pegarNomeDestino analisa a imagem e devolve o nome correto
+  
   private pegarNomeDestino(valor: string): string {
-    // Aqui extraímos o nome da imagem para comparar com as rotas
+    
     const nomeArquivo = valor.split('/').pop()?.replace('.jpg', '') || '';
 
-    // Matchando a imagem com as chaves das rotas
+    
     switch (nomeArquivo) {
       case 'Coord. De Lab': return 'Coord. de Lab.';
       case 'CVT Espacial': return 'CVT Espacial';
@@ -326,12 +327,12 @@ carregarHistorico() {
     .subscribe({
       next: (data: any[]) => {
 
-        // 🔹 filtra apenas o histórico do mapa atual
+        
         const filtrado = data.filter(
           item => item.origem === this.origem
         );
 
-        // 🔹 normaliza para exibição
+        
         this.historico = filtrado.map(item => ({
           ...item,
           destinoTexto: this.mapaIdParaDestino[item.localId] ?? 'Destino desconhecido'

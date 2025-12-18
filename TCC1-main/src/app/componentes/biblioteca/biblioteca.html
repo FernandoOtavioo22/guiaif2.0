@@ -6,7 +6,7 @@
 
     <form [formGroup]="form">
       <select formControlName="destino">
-        <!-- Placeholder SEM valor, só para exibir "Selecione o destino" -->
+        
         <option value="">Selecione o destino</option>
 
         <!-- Opções reais -->
@@ -24,19 +24,19 @@
   </header>
 
   <section class="mapa">
-    <!-- só mostra a tag img quando imagemSelecionada estiver definida -->
+    
     <img *ngIf="imagemSelecionada" [src]="imagemSelecionada" alt="Mapa da Biblioteca">
   </section>
   
-    <div class="Contador" *ngIf="instrucoes.length > 0"> <!-- pode deixar sempre visível -->
-  <!-- Botão Play -->
+    <div class="Contador" *ngIf="instrucoes.length > 0"> 
+  
   <button (click)="narrarProximoPasso()" style="background: none; border: none; cursor: pointer;">
     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" class="bi bi-play-fill" viewBox="0 0 16 16">
       <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393" fill="green"/>
     </svg>
   </button>
 
-  <!-- Botão Reiniciar Rota -->
+  
   <button class="Reiniciar" (click)="reiniciarRota()">
     <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" class="bi bi-arrow-counterclockwise text-success" viewBox="0 0 16 16">
       <path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/>
@@ -44,7 +44,7 @@
     </svg>
   </button>
   
-  <!-- Botão Favoritar Rota -->
+  
   <button
     (click)="favoritarRota()"
     style="background: none; border: none; cursor: pointer;"
@@ -77,10 +77,10 @@
   </div>
 </div>
 
-<!-- Botão de ajuda flutuante -->
+
 <button class="ajuda-botao bi bi-info fs-1 text-light" (click)="mostrarAjuda = !mostrarAjuda"></button>
 
-<!-- Janela de ajuda -->
+
 <div *ngIf="mostrarAjuda" class="ajuda-caixa">
   <h3 class="bi bi-lightbulb text-warning"> Como usar o mapa</h3>
   <p>• No ícone 🏠(Home), você volta para a página inicial.</p>
@@ -89,7 +89,7 @@
   <p>• O ícone 🔄 (Reiniciar) serve para reiniciar a rota e começar novamente.</p>
 
 </div>
-<!-- 🕓 MODAL: HISTÓRICO DE ROTAS -->
+
 <div
   class="modal fade"
   id="modalHistorico"
@@ -135,7 +135,7 @@
   </div>
 </div>
 
-<!-- ⭐ MODAL: ROTAS FAVORITAS -->
+
 <div
   class="modal fade"
   id="modalFavoritos"
@@ -188,7 +188,7 @@
 <footer>
 <div class="accessibility-options d-flex justify-content-center">
   
-  <!-- BOTÃO HISTÓRICO -->
+  
   <button
     class="accessibility-btn"
     data-bs-toggle="modal"
@@ -198,7 +198,7 @@
     <i class="bi bi-clock-history"></i>
   </button>
 
-  <!-- BOTÃO FAVORITOS -->
+  
   <button
     class="accessibility-btn"
     data-bs-toggle="modal"

@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { ViewEncapsulation } from '@angular/core';
 import { HistoricoService } from '../../services/historico.service';
 import { FavoritosService } from '../../services/favoritos.services';
+import { ThemeService } from '../../services/theme';
 
 @Component({
   selector: 'app-apoio',
@@ -67,7 +68,7 @@ export class Apoio implements OnInit {
 
 mostrarNotificacaoFavorito = false;
 
-  // Rotas partindo do Apoio Acadêmico
+  
   rotas: { [key: string]: string[] } = {
     'A-1': [
       'Você está no Mapa Tátil do Apoio Acadêmico, clique para continuar',
@@ -153,13 +154,13 @@ mostrarNotificacaoFavorito = false;
 
   ngOnInit() {
     this.form = this.fb.group({
-      destino: [''] // começa vazio → mostra "Selecione o destino"
+      destino: [''] 
     });
 
-    // imagem inicial (padrão)
+    
     this.imagemSelecionada = '/mapas-apoio/apoio.jpg';
 
-    //  FALA AUTOMÁTICA AO ABRIR A TELA
+    
     this.falar('Você escolheu o Apoio Acadêmico. na parte superior da tela você seleciona um destino.');
 
     this.carregarHistorico();
@@ -181,7 +182,7 @@ mostrarNotificacaoFavorito = false;
 
     this.falar(`Você selecionou o destino ${nomeDestino}. Clique no botão na parte inferior para iniciar a rota.`);
       } else {
-        // volta para a imagem inicial
+        
         this.imagemSelecionada = '/mapas-apoio/apoio.jpg';
         this.instrucoes = [];
         this.passoAtual = 0;
@@ -270,12 +271,12 @@ carregarHistorico() {
     .subscribe({
       next: (data: any[]) => {
 
-        // 🔹 filtra apenas o histórico do mapa atual
+        
         const filtrado = data.filter(
           item => item.origem === this.origem
         );
 
-        // 🔹 normaliza para exibição
+        
         this.historico = filtrado.map(item => ({
           ...item,
           destinoTexto: this.mapaIdParaDestino[item.localId] ?? 'Destino desconhecido'

@@ -18,7 +18,7 @@
   --btn-text: #000000;
 }
 
-/* ======= Tema escuro ======= */
+
 body.dark {
   --bg-header: #000000;
   --bg-main: #121212;
@@ -54,7 +54,7 @@ main {
     background: var(--bg-main);
 }
 
-/* Header com ícones e select */
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -64,7 +64,7 @@ main {
   background: var(--bg-header);
 }
 
-/* Select ocupa o meio */
+
 .header form {
   flex-grow: 1;
   display: flex;
@@ -82,22 +82,22 @@ select {
 }
 
 select option:checked {
-  background-color: var(--card-cz); /* Fundo quando selecionado */
-  color: var(--text-title) /* Texto quando selecionado */
+  background-color: var(--card-cz); 
+  color: var(--text-title) 
 }
 
-/* Ícones */
+
 .icon-btn img {
   width: 32px;
   height: 32px;
   cursor: pointer;
 }
 
-/* Mapa */
+
 .mapa {
   background-color: var(--bg-main);
   width: 95%;
-  max-width: 1200px; /* limite opcional */
+  max-width: 1200px; 
   margin: 2% auto;
   border: 2px solid var(--card-hover-shadow);
   border-radius: 5px;
@@ -129,11 +129,11 @@ img {
 
 .Reiniciar {
   margin-bottom: 10px;
-  background: var(--bg-main);      /* tira fundo cinza */
-  border: none;          /* tira borda */
-  cursor: pointer;       /* mostra "mãozinha" */
-  font-size: 10px;       /* aumenta tamanho do ícone */
-  color: var(--bg-footer);  /* usa a cor da sua var */
+  background: var(--bg-main);     
+  border: none;        
+  cursor: pointer;      
+  font-size: 10px;       
+  color: var(--bg-footer);  
   transition: transform 0.2s ease, color 0.3s;
 }
 
@@ -152,7 +152,7 @@ img {
   transition: width 0.3s ease;
 }
 
-/* Botão de ajuda flutuante */
+
 .ajuda-botao {
   position: fixed;
   bottom: 10px;
@@ -172,7 +172,7 @@ img {
   background-color: var(--card-cz);
 }
 
-/* Caixinha de ajuda */
+
 .ajuda-caixa {
   position: fixed;
   bottom: 60px;
@@ -221,7 +221,7 @@ footer {
   bottom: 90px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #198754; /* verde Bootstrap */
+  background-color: #198754; 
   color: white;
   padding: 10px 16px;
   border-radius: 20px;

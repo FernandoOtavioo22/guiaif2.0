@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { ViewEncapsulation } from '@angular/core';
 import { HistoricoService } from '../../services/historico.service';
 import { FavoritosService } from '../../services/favoritos.services';
+import { ThemeService } from '../../services/theme';
 
 @Component({
   selector: 'app-biblioteca',
@@ -16,7 +17,6 @@ export class Biblioteca implements OnInit {
   title = signal('TCC');
   public mostrarAjuda = false;
   
-  isDark = false;
   form!: FormGroup;
   imagemSelecionada: string | null = null;
 
@@ -24,7 +24,7 @@ export class Biblioteca implements OnInit {
   instrucoes: string[] = [];
 
   usuarioId = 1;
-  localIdBiblioteca = 2; // ID fixo da Biblioteca (ajuste se quiser)
+  localIdBiblioteca = 2; 
   historico: any[] = [];
   favoritos: any[] = [];
   origem = 'Biblioteca';
@@ -80,17 +80,19 @@ export class Biblioteca implements OnInit {
 
   constructor(private fb: FormBuilder, 
     private historicoService: HistoricoService,
-    private favoritosService: FavoritosService) {}
+    private favoritosService: FavoritosService,
+    private themeService: ThemeService
+  ) {}
 
   ngOnInit() {
     this.form = this.fb.group({
-      destino: [''] // começa vazio → placeholder aparece
+      destino: ['']
     });
 
-    // imagem inicial (padrão)
+    
     this.imagemSelecionada = '/mapas-biblioteca/Biblioteca.jpg';
 
-    //  FALA AUTOMÁTICA AO ABRIR A TELA
+    
     this.falar('Você escolheu a Biblioteca. na parte superior da tela você seleciona um destino.');
 
     
@@ -114,7 +116,7 @@ export class Biblioteca implements OnInit {
 
     this.falar(`Você selecionou o destino ${nomeDestino}. Clique no botão na parte inferior para iniciar a rota.`);
       } else {
-        // volta ao padrão
+        
         this.imagemSelecionada = '/mapas-biblioteca/Biblioteca.jpg';
         this.instrucoes = [];
         this.passoAtual = 0;
@@ -158,10 +160,13 @@ export class Biblioteca implements OnInit {
   }
 
   toggleTheme() {
-    this.isDark = !this.isDark;
-    if (this.isDark) document.body.classList.add('dark');
-    else document.body.classList.remove('dark');
+    this.themeService.toggleTheme();
   }
+
+  get isDark() {
+    return this.themeService.isDark();
+  }
+
 
 
 registrarHistorico(nomeDestino: string) {
@@ -194,12 +199,12 @@ carregarHistorico() {
     .subscribe({
       next: (data: any[]) => {
 
-        // 🔹 filtra apenas o histórico do mapa atual
+        
         const filtrado = data.filter(
           item => item.origem === this.origem
         );
 
-        // 🔹 normaliza para exibição
+        
         this.historico = filtrado.map(item => ({
           ...item,
           destinoTexto: this.mapaIdParaDestino[item.localId] ?? 'Destino desconhecido'

@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { ViewEncapsulation } from '@angular/core';
 import { HistoricoService } from '../../services/historico.service';
 import { FavoritosService } from '../../services/favoritos.services';
+import { ThemeService } from '../../services/theme';
 
 
 @Component({
@@ -135,7 +136,7 @@ mostrarNotificacaoFavorito = false;
 
     this.imagemSelecionada = '/mapas-recepcao/Principal.jpg';
 
-    //  FALA AUTOMÁTICA AO ABRIR A TELA
+    
     this.falar('Você escolheu a Recepção. na parte superior da tela você seleciona um destino.');
 
     this.carregarHistorico();
@@ -239,12 +240,12 @@ carregarHistorico() {
     .subscribe({
       next: (data: any[]) => {
 
-        // 🔹 filtra apenas o histórico do mapa atual
+        
         const filtrado = data.filter(
           item => item.origem === this.origem
         );
 
-        // 🔹 normaliza para exibição
+        
         this.historico = filtrado.map(item => ({
           ...item,
           destinoTexto: this.mapaIdParaDestino[item.localId] ?? 'Destino desconhecido'

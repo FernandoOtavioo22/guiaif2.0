@@ -1,16 +1,16 @@
 <main>
   <header class="header">
-    <!-- Ícone voltar (para a home) -->
+    
     <div>
       <i class="bi bi-person-workspace fs-1 text-success"></i>
     </div>
 
     <form [formGroup]="form">
       <select formControlName="destino">
-        <!-- Placeholder SEM valor -->
+        
         <option value="">Selecione o destino</option>
 
-        <!-- Opções reais -->
+        
         <option value="/mapas-recepcao/Auditorio.jpg">Auditório</option>
         <option value="/mapas-recepcao/Direção.jpg">Direção Geral</option>
         <option value="/mapas-recepcao/Mapa-Tátil.jpg">Mapa Tátil</option>
@@ -34,7 +34,7 @@
   </section>
 
   <div class="Contador" *ngIf="instrucoes.length > 0">
-    <!-- Botão play -->
+    
     <button (click)="narrarProximoPasso()" style="background: none; border: none; cursor: pointer;">
       <svg xmlns="http://www.w3.org/2000/svg" 
             width="40" height="40" 
@@ -52,7 +52,7 @@
 </svg>
 
 </button>
-<!-- Botão Favoritar Rota -->
+
   <button
     (click)="favoritarRota()"
     style="background: none; border: none; cursor: pointer;"
@@ -84,10 +84,10 @@
 </div>
   </div>
 
-<!-- Botão de ajuda flutuante -->
+
 <button class="ajuda-botao bi bi-info fs-1 text-light" (click)="mostrarAjuda = !mostrarAjuda"></button>
 
-<!-- Janela de ajuda -->
+
 <div *ngIf="mostrarAjuda" class="ajuda-caixa">
   <h3 class="bi bi-lightbulb text-warning"> Como usar o mapa</h3>
   <p>• No ícone 🏠(Home), você volta para a página inicial.</p>
@@ -140,7 +140,7 @@
   </div>
 </div>
 
-<!-- ⭐ MODAL: ROTAS FAVORITAS -->
+
 <div
   class="modal fade"
   id="modalFavoritos"
@@ -193,7 +193,7 @@
   <footer>
     <div class="accessibility-options">
 
-  <!-- BOTÃO HISTÓRICO -->
+  
   <button
     class="accessibility-btn"
     data-bs-toggle="modal"
@@ -203,7 +203,7 @@
     <i class="bi bi-clock-history"></i>
   </button>
 
-<!-- BOTÃO FAVORITOS -->
+
   <button
   class="accessibility-btn"
   data-bs-toggle="modal"

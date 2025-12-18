@@ -2,18 +2,19 @@ import { Component, ViewEncapsulation, OnInit, OnDestroy, signal } from '@angula
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { LocaisService } from '../../services/locais';
 import { FavoritosService } from '../../services/favoritos.services';
+import { ThemeService } from '../../services/theme';
 
 
 @Component({
   selector: 'app-home',
   standalone: false,
   templateUrl: './home.html',
-  styleUrls: ['./home.css'], // ⚠️ Corrigido: era "styleUrl", deve ser "styleUrls"
+  styleUrls: ['./home.css'], //  Corrigido
   encapsulation: ViewEncapsulation.None
 })
 
 export class Home implements OnInit {
-  isDark = false;
+
   mostrarLocais = false;
   private pollingInterval: any;
 
@@ -22,21 +23,22 @@ export class Home implements OnInit {
 
   form!: FormGroup;
 
-   // 🔹 DADOS VINDOS DO BACKEND
+   
   locais: any[] = [];
 
   constructor(
     private fb: FormBuilder,
-    private locaisService: LocaisService, // 🔹 INJETANDO O SERVICE
-    private favoritosService: FavoritosService
+    private locaisService: LocaisService, 
+    private favoritosService: FavoritosService,
+    private themeService: ThemeService
   ) {}
 
-  usuarioId = 1; // depois pode virar login
+  usuarioId = 1; 
   favoritos: number[] = [];
   
   ngOnInit() {
     this.form = this.fb.group({
-      destino: [''] // começa vazio
+      destino: [''] 
     });
     
     this.locaisService.getLocais().subscribe({
@@ -49,7 +51,7 @@ export class Home implements OnInit {
         console.error('Erro ao buscar locais', erro);
       }
     });
-    //  FALA AUTOMÁTICA AO ABRIR A TELA
+    
     this.falar('Você está no GUIA IF. Selecione uma das opções do centro da tela e escolha o seu destino.');
 
     this.carregarFavoritos();
@@ -71,18 +73,18 @@ export class Home implements OnInit {
   }
 
   toggleTheme() {
-    this.isDark = !this.isDark;
-
-    if (this.isDark) {
-      document.body.classList.add('dark');
-    } else {
-      document.body.classList.remove('dark');
-    }
+    this.themeService.toggleTheme();
   }
+
+    get isDark() {
+      return this.themeService.isDark();
+    
+  }
+
   toggleLocais() {
     this.mostrarLocais = !this.mostrarLocais;
   }
-  // ⭐ CARREGAR FAVORITOS DO USUÁRIO
+  
 carregarFavoritos() {
   this.favoritosService.listarFavoritos(this.usuarioId)
     .subscribe({
@@ -96,8 +98,7 @@ carregarFavoritos() {
     });
 }
 
-// ⭐ ADICIONAR FAVORITO
-// ⭐ ADICIONAR FAVORITO
+
 favoritar(localId: number) {
   if (this.isFavorito(localId)) {
     return;
@@ -126,7 +127,7 @@ favoritar(localId: number) {
         this.ordenarLocais();
       });
   }
-// ⭐ VERIFICAR SE É FAVORITO
+
 isFavorito(localId: number): boolean {
   return this.favoritos.includes(localId);
 }
@@ -138,7 +139,7 @@ ordenarLocais() {
     });
   }
 
-  // 🔁 POLLING: ATUALIZA STATUS EM TEMPO REAL
+  
 iniciarPolling() {
   this.pollingInterval = setInterval(() => {
     this.locaisService.getLocais().subscribe({
